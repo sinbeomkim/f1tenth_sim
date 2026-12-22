@@ -28,13 +28,28 @@ cd f1tenth_sim
 
 ## 실행
 
+쓰는 셸에 맞는 쪽 사용 (`echo $SHELL`로 확인).
+
+**bash** (Ubuntu 기본)
+
 ```bash
 source /opt/ros/humble/setup.bash
 source ~/f1tenth_sim/install/setup.bash
+ros2 pkg prefix f1tenth_gym_ros   # ~/f1tenth_sim/install/f1tenth_gym_ros 경로가 나오면 정상
 ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 ```
 
-RViz가 뜨고 levine 맵 위에 차량 한 대가 놓임. 새 터미널마다 `source` 두 줄 먼저 실행.
+**zsh**
+
+```zsh
+source /opt/ros/humble/setup.zsh
+source ~/f1tenth_sim/install/setup.zsh
+ros2 pkg prefix f1tenth_gym_ros   # ~/f1tenth_sim/install/f1tenth_gym_ros 경로가 나오면 정상
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py
+```
+
+RViz가 뜨고 levine 맵 위에 차량 한 대가 놓임. 새 터미널마다 `source` 두 줄 먼저 실행 (`./install.sh`는 처음 한 번만).
+`ros2 pkg prefix`에 다른 경로가 나오면 다른 시뮬레이터 워크스페이스가 먼저 잡힌 상태이므로 `~/.bashrc`(`~/.zshrc`)의 `source` 줄 확인.
 
 키보드로 움직여 보기 (다른 터미널):
 

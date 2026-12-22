@@ -6,7 +6,7 @@ set -e
 cd "$(dirname "$0")"
 
 echo "[1/2] Installing f110_gym (compiles the C++ simulation core)..."
-pip3 install -e .
+pip3 install -e ./gym
 
 # prefer humble (the distro this repo targets) when several are installed
 if [ -f /opt/ros/humble/setup.bash ]; then
@@ -33,7 +33,7 @@ else
     echo "NOTE: rosdep not found - install the bridge dependencies manually (see README, Requirements)."
 fi
 
-colcon build --symlink-install --base-paths f1tenth_gym_ros
+colcon build --symlink-install
 
 echo
 echo "Done. Run the simulator with:"

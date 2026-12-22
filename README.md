@@ -22,7 +22,7 @@ cd f1tenth_sim
 
 `install.sh`가 하는 일:
 
-1. `pip3 install -e .`: 시뮬레이터 파이썬 패키지(f110_gym) 설치, C++ 코어 컴파일
+1. `pip3 install -e ./gym`: 시뮬레이터 파이썬 패키지(f110_gym) 설치, C++ 코어 컴파일
 2. `rosdep install`: ROS 의존 패키지 설치 (sudo 비밀번호를 물어볼 수 있음)
 3. `colcon build`: ROS 2 브리지(f1tenth_gym_ros) 빌드
 
@@ -75,13 +75,36 @@ RViz 상단의 **2D Pose Estimate**로 차량 위치 재설정.
 
 설정 파일은 `f1tenth_gym_ros/config/sim.yaml` 하나. `--symlink-install`로 빌드했으므로 고친 뒤 재빌드 없이 다시 launch만 하면 반영.
 
-- `map_path`: 맵. `levine`처럼 이름만 쓰면 `f1tenth_gym_ros/maps/`에서 찾음. 다른 맵은 확장자 없는 절대경로로 지정 (예: `/home/me/maps/my_track`). 같은 폴더에 이미지와 맵 yaml이 있어야 하고, 이미지 확장자는 `map_img_ext`에 맞춤.
+- `map_path`: 맵. 아래 [맵 바꾸기](#맵-바꾸기) 참고
 - `sx`, `sy`, `stheta`: 시작 위치 [m, m, rad]
 - `scan_fov`, `scan_beams`: 라이다 시야각, 빔 개수
 - `num_agent`: 차량 수 (2로 두면 상대 차량 추가. 토픽은 `/opp_drive`, `/opp_scan`, `/opp_racecar/odom`)
 - `vehicle.*`: 차량 동역학 파라미터. 각 값의 의미는 [vehicle_parameters.md](f1tenth_gym_ros/config/vehicle_parameters.md) 참고
 
-`gym/f110_gym/cpp_backend.cpp`(C++ 코어)를 고쳤다면 저장소 폴더에서 `pip3 install -e .`를 다시 실행.
+### 맵 바꾸기
+
+1. 맵 이미지와 맵 yaml을 `f1tenth_gym_ros/maps/`에 넣음. 두 파일 이름(확장자 제외)이 같아야 함 (예: `my_track.png`, `my_track.yaml`)
+2. `sim.yaml`에서 `map_path` 끝의 맵 이름만 바꿈. 확장자는 빼고, 이미지가 `.pgm`이면 `map_img_ext`도 같이 바꿈
+
+```yaml
+    map_path: '~/f1tenth_sim/f1tenth_gym_ros/maps/my_track'
+    map_img_ext: '.png'
+```
+
+3. 다시 launch. 빌드 안 해도 반영되고, `colcon build`를 해도 상관없음
+
+`~`는 홈 폴더. 저장소를 홈이 아닌 곳에 clone했거나 다른 폴더의 맵을 쓸 때는 그 경로로 바꿈.
+
+### 다시 빌드
+
+`sim.yaml`, 맵 말고 런치, RViz 설정, 브리지 코드를 고쳤다면 저장소 폴더에서 `colcon build`.
+
+```bash
+cd ~/f1tenth_sim
+colcon build
+```
+
+`gym/f110_gym/cpp_backend.cpp`(C++ 코어)를 고쳤다면 저장소 폴더에서 `pip3 install -e ./gym`.
 
 ## 출처, 라이선스
 

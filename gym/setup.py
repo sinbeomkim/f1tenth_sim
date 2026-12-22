@@ -3,7 +3,7 @@ from setuptools.command.build_ext import build_ext
 import warnings
 
 
-package_root = 'gym'
+package_root = '.'
 
 warnings.filterwarnings(
     'ignore',
@@ -32,7 +32,7 @@ setup(name='f110_gym',
       ext_modules=[
           Extension(
               'f110_gym._cpp_backend',
-              ['gym/f110_gym/cpp_backend.cpp'],
+              ['f110_gym/cpp_backend.cpp'],
               language='c++',
               extra_compile_args=['-std=c++17', '-O3'],
           ),

@@ -40,7 +40,7 @@ def generate_launch_description():
     teleop = config_dict['bridge']['ros__parameters']['kb_teleop']
 
     # bare map names are resolved against the maps bundled with this package
-    map_path = config_dict['bridge']['ros__parameters']['map_path']
+    map_path = os.path.expanduser(config_dict['bridge']['ros__parameters']['map_path'])
     if not os.path.isabs(map_path):
         map_path = os.path.join(
             get_package_share_directory('f1tenth_gym_ros'), 'maps', map_path)

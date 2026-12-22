@@ -67,10 +67,10 @@ bridge:
       length: 0.58
 
     # map parameters
-    # A bare name (e.g. 'levine') is resolved against the maps
-    # bundled with this package (f1tenth_gym_ros/maps). Use an absolute path
-    # without the extension to load a custom map.
-    map_path: 'levine'
+    # Absolute path to the map without the extension ('~' = home folder).
+    # A new map: put <name>.png + <name>.yaml in f1tenth_gym_ros/maps and change
+    # only the last part. No rebuild needed.
+    map_path: '~/f1tenth_sim/f1tenth_gym_ros/maps/levine'
     map_img_ext: '.png'
 
     # opponent parameters

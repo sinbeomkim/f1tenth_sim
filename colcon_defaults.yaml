@@ -1,0 +1,3 @@
+# 이 폴더에서 그냥 colcon build를 쳐도 --symlink-install로 빌드 (sim.yaml 수정이 재빌드 없이 반영)
+build:
+  symlink-install: true
